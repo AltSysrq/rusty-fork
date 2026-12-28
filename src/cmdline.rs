@@ -46,9 +46,10 @@ static KNOWN_FLAGS: &[(&str, FlagType)] = &[
     ("--include-ignored", FlagType::Pass(false)),
     ("--list", FlagType::Error("Tests run but --list passed to process?")),
     ("--logfile", FlagType::Drop(true)),
-    ("--nocapture", FlagType::Drop(true)),
+    ("--no-capture", FlagType::Drop(false)),
+    ("--nocapture", FlagType::Drop(false)),
     ("--quiet", FlagType::Drop(false)),
-    ("--report-time", FlagType::Drop(true)),
+    ("--report-time", FlagType::Drop(false)),
     ("--show-output", FlagType::Pass(false)),
     ("--shuffle", FlagType::Drop(false)),
     ("--shuffle-seed", FlagType::Drop(true)),
@@ -222,6 +223,9 @@ mod test {
     fn test_strip() {
         assert_eq!("", &strip("test").unwrap());
         assert_eq!("--ignored", &strip("test --ignored").unwrap());
+        assert_eq!("--ignored", &strip("test --nocapture --ignored").unwrap());
+        assert_eq!("--ignored", &strip("test --no-capture --ignored").unwrap());
+        assert_eq!("--ignored", &strip("test --report-time --ignored").unwrap());
         assert_eq!("", &strip("test --quiet").unwrap());
         assert_eq!("", &strip("test -q").unwrap());
         assert_eq!("", &strip("test -qq").unwrap());
